@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Calculator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.calculator {
+    background: #111;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    width: 320px;
+}
+
+.display {
+    background: black;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: right;
+    font-size: 24px;
+    margin-bottom: 10px;
+    min-height: 50px;
+}
+
+.history {
+    max-height: 100px;
+    overflow-y: auto;
+    font-size: 12px;
+    margin-bottom: 10px;
+    background: #222;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #333;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #555;
+}
+
+.operator {
+    background: #ff9500;
+}
+
+.equal {
+    background: #00c853;
+    grid-column: span 2;
+}
+
+.clear {
+    background: #d50000;
+}
+
+.memory {
+    background: #2962ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div class="display" id="display">0</div>
+
+    <div class="history" id="history"></div>
+
+    <div class="buttons">
+
+        <!-- Memory Buttons -->
+        <button class="memory" onclick="memoryAdd()">M+</button>
+        <button class="memory" onclick="memorySubtract()">M-</button>
+        <button class="memory" onclick="memoryRecall()">MR</button>
+        <button class="memory" onclick="memoryClear()">MC</button>
+
+        <!-- Numbers & Ops -->
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="backspace()">⌫</button>
+
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let historyDiv = document.getElementById("history");
+
+let memory = 0;
+
+function append(value) {
+    if (display.innerText === "0") {
+        display.innerText = value;
+    } else {
+        display.innerText += value;
+    }
+}
+
+function clearDisplay() {
+    display.innerText = "0";
+}
+
+function backspace() {
+    let text = display.innerText;
+    display.innerText = text.length > 1 ? text.slice(0, -1) : "0";
+}
+
+function calculate() {
+    try {
+        let expression = display.innerText;
+        let result = eval(expression);
+        addToHistory(expression + " = " + result);
+        display.innerText = result;
+    } catch {
+        display.innerText = "Error";
+    }
+}
+
+function addToHistory(entry) {
+    let p = document.createElement("p");
+    p.innerText = entry;
+    historyDiv.prepend(p);
+}
+
+/* MEMORY FUNCTIONS */
+
+function memoryAdd() {
+    memory += Number(display.innerText) || 0;
+}
+
+function memorySubtract() {
+    memory -= Number(display.innerText) || 0;
+}
+
+function memoryRecall() {
+    display.innerText = memory;
+}
+
+function memoryClear() {
+    memory = 0;
+}
+</script>
+
+</body>
+</html>
